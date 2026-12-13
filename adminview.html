@@ -111,7 +111,7 @@
 
     // 分享功能
     function shareTool(id) {
-      const link = `${BASE_URL}/tool${id}`;
+      const link = `${BASE_URL}/ctool${id}`;
       navigator.clipboard.writeText(link).then(() => {
         alert("✅ 链接已复制：" + link);
       }).catch(() => {
@@ -121,7 +121,7 @@
 
     // 下载功能
     async function downloadTool(id, name) {
-      const res = await fetch(`/tool${id}`);
+      const res = await fetch(`/ctool${id}`);
       const html = await res.text();
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
@@ -132,12 +132,12 @@
 
     // 加载页面
     async function loadNav() {
-      const res = await fetch("/api-pages");
+      const res = await fetch("/company/api-pages");
       const list = await res.json();
       const nav = document.getElementById("navList");
 
       nav.innerHTML = list.map(item => `
-        <div class="card" onclick="window.open('/tool${item.id}','_blank')">
+        <div class="card" onclick="window.open('/ctool${item.id}','_blank')">
           <div class="icon">${item.icon || '📄'}</div>
           <h3>${item.name} <span class="page-num">${item.id}</span></h3>
           <p>${item.desc || '无描述'}</p>
