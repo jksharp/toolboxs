@@ -131,12 +131,12 @@
   </div>
 
   <div class="footer-note">
-    💡 保存后访问地址：/tool[ID] 例：/tool1001 | ID重复将禁止保存
+    💡 保存后访问地址：/ctool[ID] 例：/ctool1001 | ID重复将禁止保存
   </div>
 </div>
 
 <script>
-const API = "/api-pages";
+const API = "/company/api‑pages";
 let editingId = null;
 const BASE_URL = location.origin;
 
@@ -195,7 +195,7 @@ async function loadPages() {
     return;
   }
   g.innerHTML = list.map(item => `
-    <div class="card" onclick="window.open('/tool${item.id}','_blank')">
+    <div class="card" onclick="window.open('/ctool${item.id}','_blank')">
       <div class="icon">${item.icon}</div>
       <h3>${item.name} <span class="page-num">${item.id}</span></h3>
       <p>${item.desc || '无描述'}</p>
@@ -206,7 +206,7 @@ async function loadPages() {
           <button class="btn-delete" onclick="event.stopPropagation();del('${item.id}')">🗑️ 删除</button>
           <button class="btn-share" onclick="event.stopPropagation();sharePage('${item.id}')">📤 分享</button>
           <button class="btn-download" onclick="event.stopPropagation();downloadPage('${item.id}','${item.name}')">📥 下载</button>
-          <button class="btn-launch" onclick="event.stopPropagation();window.open('/tool${item.id}','_blank')">🚀 打开</button>
+          <button class="btn-launch" onclick="event.stopPropagation();window.open('/ctool${item.id}','_blank')">🚀 打开</button>
         </div>
       </div>
     </div>
@@ -253,7 +253,7 @@ async function edit(id) {
   editingId = id;
   const list = await fetch(API).then(r => r.json());
   const item = list.find(i => i.id === id);
-  const html = await fetch(`/tool${id}`).then(r => r.text());
+  const html = await fetch(`/ctool${id}`).then(r => r.text());
 
   document.getElementById("pageId").value = item.id;
   document.getElementById("pageId").readOnly = true;        // 🔴 只读
@@ -294,7 +294,7 @@ function clearForm() {
 document.getElementById("saveBtn").onclick = save;
 document.getElementById("clearBtn").onclick = clearForm;
 document.getElementById("refreshBtn").onclick = loadPages;
-document.getElementById("viewBtn").onclick = () => window.open("/view.html", "_blank");
+document.getElementById("viewBtn").onclick = () => window.open("/adminview.html", "_blank");
 document.getElementById("genIdBtn").onclick = generateNewId;
 document.getElementById("clearAllBtn").onclick = async () => {
   if (!confirm("确定清空所有？不可恢复！")) return;

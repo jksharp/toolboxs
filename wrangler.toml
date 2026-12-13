@@ -7,6 +7,11 @@ binding = "MY_KV"
 id = "b4e04b3f55904a018aec459dd412cd05"
 preview_id = "b4e04b3f55904a018aec459dd412cd05"
 
+[[kv_namespaces]]
+binding = "Company_KV"
+id = "ab28ecaf0ada402f84ee101f0fe3e9b3"
+preview_id = "ab28ecaf0ada402f84ee101f0fe3e9b3"
+
 # 添加 D1 数据库绑定
 [[d1_databases]]
 binding = "DB"               # 代码中使用的变量名
