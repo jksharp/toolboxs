@@ -170,11 +170,11 @@ async function generateNewId() {
 // 分享 / 下载
 // ==============================================
 function sharePage(id) {
-  const u = `${BASE_URL}/tool${id}`;
+  const u = `${BASE_URL}/ctool${id}`;
   navigator.clipboard.writeText(u).then(() => alert("✅ 链接已复制：" + u));
 }
 async function downloadPage(id, name) {
-  const html = await fetch(`/tool${id}`).then(r => r.text());
+  const html = await fetch(`/ctool${id}`).then(r => r.text());
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
   a.download = `${name}_${id}.html`;
