@@ -2,7 +2,7 @@
   "version": 1,
   "include": [
      "/tool*",
-     "/company/apipages",
+     "/company/api-pages",
     "/api-pages",
     "/api/tools",
     "/api/sync*"
